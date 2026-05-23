@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Cars</title>
+</head>
+<body>
+
+<h1>Поиск машин</h1>
+
+<form method="get" action="/cars/search">
+    <input
+        type="text"
+        name="car_name"
+        placeholder="Введите название машины"
+        value="{{ car_name }}"
+    >
+
+    <button type="submit">
+        Найти
+    </button>
+</form>
+
+<ul>
+    {% for car in cars %}
+        <li>
+            {{ car.name }} - {{ car.year }}
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
